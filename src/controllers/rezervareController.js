@@ -9,6 +9,10 @@ const ORA = /^([01]\d|2[0-3]):([0-5]\d)$/;   // "08:00" ... "23:59"
 const DATA = /^\d{4}-\d{2}-\d{2}$/;           // "2026-11-20"
 const MAX_ZILE_CALENDAR = 62;
 
+// KAN-43: rezervările sunt permise doar în programul facultății
+const ORA_DESCHIDERE = '08:00';
+const ORA_INCHIDERE = '20:00';
+
 function text(value) {
     return value === undefined || value === null ? '' : String(value).trim();
 }
@@ -71,6 +75,9 @@ async function validateBody(body) {
         return { error: 'Intervalul orar trebuie să fie de forma "10:00-12:00" (sau ora_inceput și ora_sfarsit).' };
     }
     if (oraInceput >= oraSfarsit) return { error: 'Ora de început trebuie să fie înaintea orei de sfârșit.' };
+    if (oraInceput < ORA_DESCHIDERE || oraSfarsit > ORA_INCHIDERE) {
+        return { error: `Laboratoarele se pot rezerva doar în programul facultății (${ORA_DESCHIDERE}–${ORA_INCHIDERE}).` };
+    }
     if (scop.length > 1000) return { error: 'Câmpul "scop" poate avea maxim 1000 de caractere.' };
     if (tipActivitate && tipActivitate.length > 50) return { error: 'Câmpul "tip" poate avea maxim 50 de caractere.' };
     if (!Number.isInteger(participanti) || participanti < 1) {
