@@ -1,4 +1,5 @@
 const express = require('express');
+const helmet = require('helmet');
 const echipamentRoutes = require('./routes/echipamentRoutes');
 const laboratorRoutes = require('./routes/laboratorRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -6,6 +7,10 @@ const rezervareRoutes = require('./routes/rezervareRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
+// KAN-44: header-e de securitate (CSP, X-Frame-Options, X-Content-Type-Options, HSTS etc.)
+app.use(helmet());
+// Nu mai anunțăm că serverul rulează Express
+app.disable('x-powered-by');
 app.use(express.json());
 
 // Verificare rapidă că serverul răspunde
